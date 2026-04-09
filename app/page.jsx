@@ -182,7 +182,7 @@ export default function MazeGame() {
   const bestMoves = best[difficulty]?.moves ?? null;
 
   return (
-    <div className="min-h-screen w-full mt-10 align-middle font-roboto justify-center bg-background flex flex-col">
+    <div className="max-h-screen max-w-screen mt-10 align-middle font-roboto justify-center bg-background flex flex-col">
       {/* Main content */}
       <main className="flex-1 max-w-5xl mx-auto w-full px-4 py-4 flex flex-col lg:flex-row gap-4">
         {/* Sidebar / Controls */}

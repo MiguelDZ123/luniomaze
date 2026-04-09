@@ -7,7 +7,7 @@ const WALL_HIGHLIGHT = 'hsl(140, 60%, 35%)';
 const PATH_COLOR = 'hsl(250, 65%, 55%)';
 const BG_COLOR = 'hsl(220, 20%, 97%)';
 const PLAYER_COLOR = 'hsl(250, 65%, 55%)';
-const EXIT_COLOR = 'hsl(165, 60%, 45%)';
+const EXIT_COLOR = 'none';
 const ENTRANCE_COLOR = 'none';
 const TRAIL_COLOR = 'none';
 const HINT_COLOR = 'hsl(35, 90%, 55%)';
@@ -32,8 +32,8 @@ export default function MazeCanvas({ grid, rows, cols, playerPos, playerDirectio
     const dpr = window.devicePixelRatio || 1;
     canvas.width = mazeWidth * dpr;
     canvas.height = mazeHeight * dpr;
-    canvas.style.width = `${mazeWidth}px`;
-    canvas.style.height = `${mazeHeight}px`;
+    canvas.style.width = `100%`;
+    canvas.style.height = `100%`;
 
     const ctx = canvas.getContext('2d');
     ctx.scale(dpr, dpr);
@@ -96,20 +96,19 @@ export default function MazeCanvas({ grid, rows, cols, playerPos, playerDirectio
       ctx.lineTo(x2, y2);
       ctx.stroke();
 
-      const leafPositions = [0.2, 0.45, 0.7];
-      leafPositions.forEach((t, index) => {
-        const lx = x1 + (x2 - x1) * t;
-        const ly = y1 + (y2 - y1) * t;
-        const offset = cellSize * 0.08 + Math.sin(Date.now() / 300 + index) * cellSize * 0.05;
-        const angle = (index / leafPositions.length) * Math.PI * 2;
-        const ox = Math.cos(angle) * offset;
-        const oy = Math.sin(angle) * offset;
-
-        ctx.fillStyle = WALL_HIGHLIGHT;
+      // Add highlights for a more "bushy" look
+      const highlightCount = Math.floor(cellSize * 0.5);
+      for (let i = 0; i < highlightCount; i++) {
+        const t = Math.random();
+        const hx = x1 + (x2 - x1) * t + (Math.random() - 0.5) * cellSize * 0.3;
+        const hy = y1 + (y2 - y1) * t + (Math.random() - 0.5) * cellSize * 0.3;
+        ctx.strokeStyle = WALL_HIGHLIGHT;
+        ctx.lineWidth = cellSize * 0.06;
         ctx.beginPath();
-        ctx.ellipse(lx + ox, ly + oy, cellSize * 0.08, cellSize * 0.05, angle, 0, Math.PI * 2);
-        ctx.fill();
-      });
+        ctx.moveTo(hx, hy);
+        ctx.lineTo(hx + (Math.random() - 0.5) * cellSize * 0.4, hy + (Math.random() - 0.5) * cellSize * 0.4);
+        ctx.stroke();
+      }
     };
 
     for (let r = 0; r < rows; r++) {
