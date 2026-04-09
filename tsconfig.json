@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "app/page.jsx", "app/lib/mazeGenerator.js", "app/components/maze/MazeCanvas.jsx", "app/components/maze/WinModal.jsx"  ],
   "exclude": ["node_modules"]
 }
